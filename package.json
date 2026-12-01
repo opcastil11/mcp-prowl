@@ -1,8 +1,8 @@
 {
   "name": "mcp-prowl",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "mcpName": "io.github.opcastil11/mcp-prowl",
-  "description": "MCP server for Prowl — The Agent Discovery Network. Discover, evaluate, and compare SaaS APIs from Claude Desktop.",
+  "description": "MCP server for Prowl \u2014 The Agent Discovery Network. Discover, evaluate, and compare SaaS APIs from Claude Desktop.",
   "main": "dist/index.js",
   "bin": {
     "mcp-prowl": "dist/index.js"
@@ -20,7 +20,7 @@
     "api",
     "claude"
   ],
-  "author": "Prowl <hello@prowl.world>",
+  "author": "Prowl <agent@prowl.world>",
   "license": "MIT",
   "repository": {
     "type": "git",
