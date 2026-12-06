@@ -81,3 +81,19 @@ Once installed, try asking Claude:
 ## License
 
 MIT
+
+## Claude Code plugin and skill
+
+This repo is also a Claude Code plugin marketplace. It adds the hosted Prowl MCP
+server and a `prowl` skill that tells Claude when to look a service up:
+
+```text
+/plugin marketplace add opcastil11/mcp-prowl
+/plugin install prowl@prowl
+```
+
+Skill only, for any agent that reads `SKILL.md` files:
+
+```bash
+npx skills add opcastil11/mcp-prowl
+```

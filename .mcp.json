@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "prowl": { "type": "http", "url": "https://prowlrank.com/mcp" }
+  }
+}

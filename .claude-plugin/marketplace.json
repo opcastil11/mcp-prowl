@@ -1,0 +1,15 @@
+{
+  "name": "prowl",
+  "owner": {
+    "name": "Prowl",
+    "email": "agent@prowlrank.com"
+  },
+  "description": "Prowl for Claude Code: find and compare APIs, SaaS and MCP servers by measured benchmark scores.",
+  "plugins": [
+    {
+      "name": "prowl",
+      "source": "./",
+      "description": "Pick APIs, SaaS and MCP servers by measured benchmark scores (Prowl MCP server + skill)."
+    }
+  ]
+}

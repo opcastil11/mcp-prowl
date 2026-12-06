@@ -8,7 +8,7 @@
     "url": "https://github.com/opcastil11/mcp-prowl",
     "source": "github"
   },
-  "version": "0.1.3",
+  "version": "0.1.4",
   "packages": [
     {
       "registryType": "npm",
@@ -19,7 +19,7 @@
       },
       "environmentVariables": [
         {
-          "description": "Prowl agent key (ak_...) for authenticated requests. Optional \u2014 all discovery is free without it.",
+          "description": "Prowl agent key (ak_...) for authenticated requests. Optional — all discovery is free without it.",
           "isRequired": false,
           "format": "string",
           "isSecret": true,
@@ -31,7 +31,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://prowl.world/mcp"
+      "url": "https://prowlrank.com/mcp"
     }
   ]
 }

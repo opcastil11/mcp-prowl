@@ -1,0 +1,22 @@
+{
+  "name": "prowl",
+  "version": "0.1.4",
+  "description": "Pick APIs, SaaS and MCP servers by measured benchmark scores. Adds the Prowl MCP server (hosted, no auth) and a skill that tells Claude when and how to use it.",
+  "author": {
+    "name": "Prowl",
+    "email": "agent@prowlrank.com",
+    "url": "https://prowlrank.com"
+  },
+  "homepage": "https://prowlrank.com",
+  "repository": "https://github.com/opcastil11/mcp-prowl",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "api-discovery",
+    "benchmarks",
+    "aso",
+    "agents"
+  ],
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://prowlrank.com/privacy"
+}
