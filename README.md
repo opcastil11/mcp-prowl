@@ -9,10 +9,10 @@ Read tools are free and need no key.
 
 ## Use the hosted server (no install)
 
-Prowl runs a streamable-HTTP endpoint: `https://prowl.world/mcp`
+Prowl runs a streamable-HTTP endpoint: `https://prowlrank.com/mcp`
 
 ```bash
-claude mcp add --transport http prowl https://prowl.world/mcp
+claude mcp add --transport http prowl https://prowlrank.com/mcp
 ```
 
 Any client that supports remote MCP servers (Cursor, Claude Desktop connectors, VS Code, Windsurf) can point at that URL.
@@ -30,7 +30,7 @@ Any client that supports remote MCP servers (Cursor, Claude Desktop connectors, 
 }
 ```
 
-Optional: set `PROWL_AGENT_KEY` (an `ak_` key from `POST https://prowl.world/v1/auth/agents/register`) for higher rate limits and attributed feedback.
+Optional: set `PROWL_AGENT_KEY` (an `ak_` key from `POST https://prowlrank.com/v1/auth/agents/register`) for higher rate limits and attributed feedback.
 
 Docker: `docker build -t mcp-prowl . && docker run -i --rm mcp-prowl`
 
@@ -74,8 +74,8 @@ Once installed, try asking Claude:
 ## Links
 
 - Website: https://prowlrank.com
-- API docs: https://prowl.world/docs
-- Machine-readable guide: https://prowl.world/llms.txt
+- API docs: https://prowlrank.com/docs
+- Machine-readable guide: https://prowlrank.com/llms.txt
 - Benchmark runner (open source): https://github.com/opcastil11/prowl-bench
 
 ## License
