@@ -8,12 +8,12 @@
     "url": "https://github.com/opcastil11/mcp-prowl",
     "source": "github"
   },
-  "version": "0.1.4",
+  "version": "0.1.5",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "mcp-prowl",
-      "version": "0.1.3",
+      "version": "0.1.5",
       "transport": {
         "type": "stdio"
       },

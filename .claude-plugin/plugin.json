@@ -1,6 +1,6 @@
 {
   "name": "prowl",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Pick APIs, SaaS and MCP servers by measured benchmark scores. Adds the Prowl MCP server (hosted, no auth) and a skill that tells Claude when and how to use it.",
   "author": {
     "name": "Prowl",
