@@ -17,21 +17,40 @@
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { createRequire } from "node:module";
 import { z } from "zod";
 
 const BASE_URL = process.env.PROWL_BASE_URL?.replace(/\/+$/, "") || "https://prowlrank.com";
 const AGENT_KEY = process.env.PROWL_AGENT_KEY || "";
+const TIMEOUT_MS = 15_000;
+const { version } = createRequire(__filename)("../package.json") as { version: string };
 
 // ---------------------------------------------------------------------------
 // HTTP helper
 // ---------------------------------------------------------------------------
+
+/** Fetch a path under BASE_URL (keeping any prefix it has). Throws on timeout and on any non-2xx status. */
+async function request(url: URL, init: RequestInit = {}): Promise<string> {
+  try {
+    // The signal covers the body too, so it is read here, inside the try.
+    const res = await fetch(url, { ...init, signal: AbortSignal.timeout(TIMEOUT_MS) });
+    const text = await res.text();
+    if (!res.ok) throw new Error(`Prowl API ${res.status}: ${text.slice(0, 2000)}`);
+    return text;
+  } catch (err) {
+    if (err instanceof Error && err.name === "TimeoutError") {
+      throw new Error(`Prowl API did not answer within ${TIMEOUT_MS / 1000}s: ${url.pathname}`);
+    }
+    throw err;
+  }
+}
 
 async function prowlFetch(
   method: string,
   path: string,
   opts?: { params?: Record<string, unknown>; body?: unknown },
 ): Promise<unknown> {
-  const url = new URL(path, BASE_URL);
+  const url = new URL(BASE_URL + path);
 
   if (opts?.params) {
     for (const [k, v] of Object.entries(opts.params)) {
@@ -48,18 +67,12 @@ async function prowlFetch(
   if (AGENT_KEY) headers["X-Agent-Key"] = AGENT_KEY;
   if (opts?.body) headers["Content-Type"] = "application/json";
 
-  const res = await fetch(url.toString(), {
+  const text = await request(url, {
     method,
     headers,
     body: opts?.body ? JSON.stringify(opts.body) : undefined,
   });
-
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`Prowl API ${res.status}: ${text}`);
-  }
-
-  return res.json();
+  return JSON.parse(text);
 }
 
 // ---------------------------------------------------------------------------
@@ -68,7 +81,7 @@ async function prowlFetch(
 
 const server = new McpServer({
   name: "prowl",
-  version: "0.1.0",
+  version,
 });
 
 // ---------------------------------------------------------------------------
@@ -257,8 +270,7 @@ server.resource(
   "prowl://llms.txt",
   { description: "Prowl API guide for LLMs — full endpoint docs and integration examples", mimeType: "text/plain" },
   async () => {
-    const res = await fetch(`${BASE_URL}/llms.txt`);
-    const text = await res.text();
+    const text = await request(new URL(`${BASE_URL}/llms.txt`));
     return { contents: [{ uri: "prowl://llms.txt", text, mimeType: "text/plain" }] };
   },
 );
